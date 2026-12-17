@@ -1,38 +1,70 @@
-# Projeto Tavago 🏨
+# Tá Vago 🏨
 
-Sistema de gestão hoteleira/motel desenvolvido em Python. O projeto utiliza uma arquitetura modularizada para separar a interface gráfica, as regras de negócio e a persistência de dados utilizando SQLite.
+Sistema desktop de gestão de hospedagem (hotel/motel) feito em **Python**, com interface gráfica em **CustomTkinter** e banco de dados **SQLite**.
 
-## 📁 Arquitetura do Projeto
+O sistema cuida do dia a dia da recepção: cadastro de clientes, controle de quartos e reservas, e login com níveis de acesso diferentes para administrador e recepção.
 
-O código foi dividido em vários módulos (ficheiros `.py`) para facilitar a manutenção e a legibilidade:
+<!-- Adicione aqui 1 ou 2 prints da tela (arraste a imagem para o editor do GitHub):
+![Tela principal](docs/tela-principal.png)
+-->
 
-*   **`main.py`**: O ficheiro principal do projeto. É o ponto de entrada (bootstrapping) onde a aplicação é iniciada.
-*   **`database.py`**: O "Porteiro" do sistema. Gere a conexão direta com a base de dados SQLite (`ta_vago.db`), executando as queries de inserção, leitura, atualização e eliminação.
-*   **`interface.py`**: A "Janela" da aplicação. Responsável por desenhar os menus, formulários e toda a interação visual com o utilizador.
-*   **`login.py`**: Gere a autenticação e o controlo de acesso dos utilizadores ao sistema.
-*   **`cliente.py`**: Contém a classe e as regras de negócio relacionadas com o registo e gestão dos clientes.
-*   **`quarto.py`**: Gere as entidades dos quartos, incluindo a sua disponibilidade, categorias e preços.
-*   **`reserva.py`**: Responsável por processar a lógica das reservas, interligando clientes aos quartos disponíveis.
+## Funcionalidades
 
-## 🛠️ Tecnologias Utilizadas
+- **Login com nível de acesso**: perfis de administrador e recepção
+- **Clientes**: cadastro, consulta e edição
+- **Quartos**: categorias, preços e disponibilidade
+- **Reservas**: liga cada cliente a um quarto disponível
+- **Banco criado automaticamente** na primeira execução
 
-*   **Linguagem:** Python 3.x
-*   **Base de Dados:** SQLite3 (embutido)
-*   **Interface Gráfica:** (Ex: Tkinter / CustomTkinter / PyQt - *ajuste conforme a biblioteca que utilizou*)
+## Tecnologias
 
-## 🚀 Como Executar o Projeto
+| | |
+|---|---|
+| Linguagem | Python 3 |
+| Interface gráfica | CustomTkinter |
+| Banco de dados | SQLite 3 |
 
-1.  Clone este repositório para a sua máquina local:
-    ```bash
-    git clone [https://github.com/Rodolfo-D-Neto/Projeto_tavago.git](https://github.com/Rodolfo-D-Neto/Projeto_tavago.git)
-    ```
-2.  Navegue até à pasta do projeto:
-    ```bash
-    cd Projeto_tavago
-    ```
-3.  Execute o ficheiro principal:
-    ```bash
-    python main.py
-    ```
+## Arquitetura
 
-> **Nota:** A base de dados (`ta_vago.db`) é gerada automaticamente na primeira execução e está configurada para ser ignorada pelo `.gitignore`, garantindo que não são expostos dados locais no repositório.
+O código é dividido em módulos, separando interface, regras de negócio e acesso a dados:
+
+```
+Projeto_tavago/
+├── main.py        # Ponto de entrada: cria as tabelas e abre o painel
+├── database.py    # Conexão com o SQLite e execução das consultas
+├── interface.py   # Painel principal (CustomTkinter)
+├── login.py       # Autenticação e cadastro de usuários
+├── cliente.py     # Regras de negócio de clientes
+├── quarto.py      # Regras de negócio de quartos
+└── reserva.py     # Regras de negócio de reservas
+```
+
+## Como executar
+
+Pré-requisito: Python 3.10 ou superior.
+
+```bash
+git clone https://github.com/Rodolfo-D-Neto/Projeto_tavago.git
+cd Projeto_tavago
+pip install -r requirements.txt
+python main.py
+```
+
+O arquivo `ta_vago.db` é criado na primeira execução e fica fora do repositório (`.gitignore`).
+
+## Próximos passos
+
+- [ ] Armazenar senhas com hash (por exemplo, `bcrypt`) em vez de texto puro
+- [ ] Iniciar o sistema pela tela de login, em vez de abrir direto como administrador
+- [ ] Relatório de ocupação e faturamento
+- [ ] Testes automatizados com `pytest`
+
+## O que aprendi
+
+- Modelagem de um banco relacional com entidades ligadas (clientes, quartos, reservas)
+- Separação de responsabilidades entre interface, regras de negócio e dados
+- Construção de interfaces desktop com CustomTkinter
+
+---
+
+Feito por [Rodolfo](https://github.com/Rodolfo-D-Neto).
